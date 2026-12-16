@@ -1,15 +1,18 @@
+
 scraper:
   headless: true
   timeout: 30
 
 courses_to_monitor:
-  - code: "HIS 364"
-    name: "Lịch Sử Việt Nam"
-    url: "https://courses.duytan.edu.vn/Sites/Home_ChuongTrinhDaoTao.aspx?p=home_listcoursedetail&courseid=1860&timespan=92&t=s"
+  - code: "POS 361"
+    name: "Tư tưởng Hồ Chí Minh"
+    url: "https://courses.duytan.edu.vn/Sites/Home_ChuongTrinhDaoTao.aspx?p=home_listcoursedetail&courseid=47&timespan=96&t=s"
+    class_codes:
+      - "POS361202602012"
+
 telegram:
   bot_token: "${TELEGRAM_BOT_TOKEN}"
-  chat_ids:
-    - 5337351935
+  chat_ids: []
 
 database:
   path: "data/courses.db"
