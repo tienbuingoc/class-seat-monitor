@@ -72,7 +72,13 @@ class CourseScraper:
                     time.sleep(3)
                     
                     # Parse the class table
-                    courses = self._parse_course_detail(code, name)
+                                      courses = self._parse_course_detail(code, name)
+                    selected = course_config.get('class_codes', [])
+                    if selected:
+                        courses = [
+                            c for c in courses
+                            if c.registration_code in selected
+                        ]
                     
                     if courses:
                         all_courses.extend(courses)
