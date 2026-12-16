@@ -1,7 +1,7 @@
 
 name: DTU Slot Watcher
 
-  on:
+on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
@@ -44,6 +44,7 @@ jobs:
 
       - name: Create directories
         run: mkdir -p data logs
+
       - name: Check DTU DNS
         run: |
           echo "Default DNS:"
@@ -54,6 +55,7 @@ jobs:
 
           echo "Cloudflare DNS:"
           timeout 15s nslookup courses.duytan.edu.vn 1.1.1.1 || true
+
       - name: Run DTU Slot Watcher
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
