@@ -1,7 +1,6 @@
 
 name: DTU Slot Watcher
 
-on:
   on:
   schedule:
     - cron: '*/5 * * * *'
