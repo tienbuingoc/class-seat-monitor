@@ -11,6 +11,7 @@ on:
         type: choice
         options:
           - test-telegram
+          - test-one-seat
           - check
         default: check
 
@@ -71,6 +72,8 @@ jobs:
         run: |
           if [ "$MODE" = "test-telegram" ]; then
             python main.py test-telegram
+          elif [ "$MODE" = "test-one-seat" ]; then
+            python test_one_seat.py
           else
             python monitor_once.py
 
