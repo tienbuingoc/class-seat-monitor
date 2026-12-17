@@ -12,7 +12,7 @@ on:
         options:
           - test-telegram
           - check
-        default: test-telegram
+        default: check
 
 concurrency:
   group: dtu-slot-watcher
@@ -45,16 +45,22 @@ jobs:
       - name: Create directories
         run: mkdir -p data logs
 
-      - name: Check DTU DNS
+      - name: Fix DTU DNS
         run: |
-          echo "Default DNS:"
-          getent ahostsv4 courses.duytan.edu.vn || true
+          HOST="courses.duytan.edu.vn"
 
-          echo "Google DNS:"
-          timeout 15s nslookup courses.duytan.edu.vn 8.8.8.8 || true
+          if ! timeout 10s getent ahostsv4 "$HOST"; then
+            IP=$(dig +short +time=5 +tries=2 @8.8.8.8 "$HOST" A | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ {print; exit}')
 
-          echo "Cloudflare DNS:"
-          timeout 15s nslookup courses.duytan.edu.vn 1.1.1.1 || true
+            if [ -z "$IP" ]; then
+              echo "ERROR: Cannot resolve DTU website"
+              exit 1
+            fi
+
+            echo "$IP $HOST" | sudo tee -a /etc/hosts
+          fi
+
+          getent ahostsv4 "$HOST"
 
       - name: Run DTU Slot Watcher
         env:
@@ -67,4 +73,9 @@ jobs:
             python main.py test-telegram
           else
             python monitor_once.py
+
+            if grep -qE 'src\.scraper - ERROR -' logs/monitor.log; then
+              echo "ERROR: DTU scraping failed"
+              exit 1
+            fi
           fi
